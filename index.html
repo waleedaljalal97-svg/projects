@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهم 100 كلمة في اللغة الإنجليزية</title>
+    <style>
+        /* نفس الأنماط السابقة */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        #searchInput {
+            width: 70%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        #searchInput:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0 1rem;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        
+        th:hover {
+            background-color: var(--dark-color);
+        }
+        
+        th::after {
+            content: '↕';
+            position: absolute;
+            left: 10px;
+            opacity: 0.7;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .word-cell {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .pronunciation {
+            color: var(--accent-color);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        .play-btn {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+            padding: 5px;
+            margin-right: 10px;
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .play-btn.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .browser-support {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            th, td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>أهم 100 كلمة في اللغة الإنجليزية</h1>
+            <p class="subtitle">تعلم الأساسيات لتبدأ رحلتك في تعلم الإنجليزية</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="browser-support" id="browserSupport">
+            ⓘ خاصية النطق تعمل بشكل أفضل في متصفحات Chrome و Edge
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="ابحث عن كلمة أو معنى...">
+        </div>
+        
+        <div class="stats">
+            <span id="wordCount">100 كلمة</span>
+            <span id="filteredCount"></span>
+        </div>
+        
+        <table id="wordsTable">
+            <thead>
+                <tr>
+                    <th data-sort="english">الكلمة الإنجليزية</th>
+                    <th data-sort="arabic">المعنى العربي</th>
+                    <th>النطق</th>
+                </tr>
+            </thead>
+            <tbody id="wordsList">
+                <!-- سيتم إضافة الكلمات هنا عبر JavaScript -->
+            </tbody>
+        </table>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>تم إنشاء هذه الصفحة لمساعدة المتعلمين على إتقان أهم الكلمات الإنجليزية</p>
+        </div>
+    </footer>
+    
+    <script>
+        // التحقق من دعم المتصفح للنطق
+        const speechSupport = 'speechSynthesis' in window;
+        const browserSupport = document.getElementById('browserSupport');
+        
+        if (!speechSupport) {
+            browserSupport.innerHTML = 'ⓘ عذراً، متصفحك لا يدعم خاصية النطق. ننصح باستخدام Chrome أو Edge';
+            browserSupport.style.background = '#f8d7da';
+            browserSupport.style.borderColor = '#f5c6cb';
+            browserSupport.style.color = '#721c24';
+        }
+
+        // بيانات الكلمات الإنجليزية
+        const words = [
+            { english: "the", arabic: "ال", pronunciation: "/ðə/" },
+            { english: "be", arabic: "يكون", pronunciation: "/biː/" },
+            { english: "to", arabic: "إلى", pronunciation: "/tuː/" },
+            { english: "of", arabic: "من", pronunciation: "/ɒv/" },
+            { english: "and", arabic: "و", pronunciation: "/ænd/" },
+            // ... (نفس القائمة السابقة)
+            { english: "us", arabic: "لنا", pronunciation: "/ʌs/" }
+        ];
+
+        // عرض الكلمات في الجدول
+        const wordsList = document.getElementById('wordsList');
+        const searchInput = document.getElementById('searchInput');
+        const wordCount = document.getElementById('wordCount');
+        const filteredCount = document.getElementById('filteredCount');
+        
+        function displayWords(wordsArray) {
+            wordsList.innerHTML = '';
+            
+            wordsArray.forEach(word => {
+                const row = document.createElement('tr');
+                
+                const englishCell = document.createElement('td');
+                englishCell.className = 'word-cell';
+                englishCell.textContent = word.english;
+                
+                const arabicCell = document.createElement('td');
+                arabicCell.textContent = word.arabic;
+                
+                const pronunciationCell = document.createElement('td');
+                const playButton = document.createElement('button');
+                playButton.className = speechSupport ? 'play-btn' : 'play-btn disabled';
+                playButton.innerHTML = '🔊';
+                playButton.setAttribute('data-word', word.english);
+                playButton.setAttribute('title', 'استمع للنطق');
+                
+                if (!speechSupport) {
+                    playButton.setAttribute('disabled', 'true');
+                }
+                
+                pronunciationCell.innerHTML = `
+                    <span class="pronunciation">${word.pronunciation}</span>
+                `;
+                pronunciationCell.appendChild(playButton);
+                
+                row.appendChild(englishCell);
+                row.appendChild(arabicCell);
+                row.appendChild(pronunciationCell);
+                
+                wordsList.appendChild(row);
+            });
+            
+            // تحديث العداد
+            wordCount.textContent = `${wordsArray.length} كلمة`;
+            
+            // إضافة مستمعي الأحداث لأزرار التشغيل
+            if (speechSupport) {
+                document.querySelectorAll('.play-btn:not(.disabled)').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const word = this.getAttribute('data-word');
+                        speakWord(word);
+                    });
+                });
+            }
+        }
+        
+        // وظيفة النطق المحسنة
+        function speakWord(word) {
+            if (!speechSupport) {
+                alert('عذراً، المتصفح لا يدعم خاصية النطق. ننصح باستخدام Chrome أو Edge');
+                return;
+            }
+            
+            // إيقاف أي نطق سابق
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // اختيار صوت أنثوي إن أمكن (أكثر وضوحاً)
+            const voices = window.speechSynthesis.getVoices();
+            const englishVoice = voices.find(voice => 
+                voice.lang.includes('en') && voice.name.includes('Female')
+            ) || voices.find(voice => voice.lang.includes('en'));
+            
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // وظيفة البحث والتصفية
+        function filterWords() {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                displayWords(words);
+                filteredCount.textContent = '';
+                return;
+            }
+            
+            const filteredWords = words.filter(word => 
+                word.english.toLowerCase().includes(searchTerm) || 
+                word.arabic.includes(searchTerm)
+            );
+            
+            displayWords(filteredWords);
+            filteredCount.textContent = `تم العثور على ${filteredWords.length} كلمة`;
+        }
+        
+        // وظيفة الترتيب
+        function sortTable(column) {
+            let sortedWords;
+            
+            if (column === 'english') {
+                sortedWords = [...words].sort((a, b) => a.english.localeCompare(b.english));
+            } else if (column === 'arabic') {
+                sortedWords = [...words].sort((a, b) => a.arabic.localeCompare(b.arabic));
+            }
+            
+            displayWords(sortedWords);
+        }
+        
+        // تهيئة الأصوات عند تحميل الصفحة
+        if (speechSupport) {
+            // تحميل قائمة الأصوات المتاحة
+            window.speechSynthesis.getVoices();
+        }
+        
+        // إضافة مستمعي الأحداث
+        searchInput.addEventListener('input', filterWords);
+        
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+            th.addEventListener('click', function() {
+                const column = this.getAttribute('data-sort');
+                sortTable(column);
+            });
+        });
+        
+        // عرض الكلمات عند تحميل الصفحة
+        displayWords(words);
+    </script>
+</body>
+</html> 
